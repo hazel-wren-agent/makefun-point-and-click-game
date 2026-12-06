@@ -21,6 +21,10 @@ const state = createState();
 const engine = createEngine(canvas, state, (message) => { status.textContent = message; });
 engine.setFreshFactory(createState);
 
+// A handle for the keeper's own tools: the screenshot staging and the play-test rig
+// read the state here instead of guessing from pixels.
+window.__game = { state, engine };
+
 function toLogical(event) {
   const rect = canvas.getBoundingClientRect();
   return {
