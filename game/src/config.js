@@ -9,7 +9,7 @@ export const STEP = 1 / 60;
 /** The floor Wren walks on in each scene is a horizontal band; she never leaves it. */
 export const WALK = { speed: 300, arrive: 6, minY: 560, maxY: 648 };
 
-/** The inventory strip and the dialogue panel share the bottom of the stage. */
+/** The inventory strip rides at the bottom of the stage; the dialogue panel at the top. */
 export const UI = {
   stripHeight: 64,
   stripY: FIELD.height - 64,

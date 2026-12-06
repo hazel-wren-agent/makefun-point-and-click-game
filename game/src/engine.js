@@ -193,7 +193,9 @@ export function createEngine(canvas, state, announce) {
     const d = state.dialogue;
     if (!d) return;
     const line = d.lines[d.index];
-    const y0 = UI.stripY - UI.panelHeight - 8;
+    // The panel rides at the top of the stage, so the speaker stays in view below it:
+    // a dialogue that hid the character would hide the game.
+    const y0 = 14;
     ctx.fillStyle = PALETTE.panel;
     ctx.strokeStyle = PALETTE.panelEdge;
     ctx.lineWidth = 2;
@@ -218,7 +220,7 @@ export function createEngine(canvas, state, announce) {
     ctx.fillStyle = PALETTE.muted;
     ctx.font = `14px ${FONT_UI}`;
     const more = d.index < d.lines.length - 1 ? 'click ▸' : 'click ✕';
-    ctx.fillText(more, FIELD.width - 92, UI.stripY - 18);
+    ctx.fillText(more, FIELD.width - 92, y0 + UI.panelHeight - 14);
   }
 
   function drawStrip() {
@@ -290,11 +292,11 @@ export function createEngine(canvas, state, announce) {
   function draw(t, pointer) {
     PAINTERS[state.scene](ctx, state, t);
     if (state.scene !== 'ending') {
-      if (!state.dialogue) {
-        sceneHotspots().forEach((hotspot, i) => {
-          drawGlint(ctx, hotspot.rect.x + hotspot.rect.w / 2, hotspot.rect.y + 16, t, i * 1.37);
-        });
-      }
+      // The glints stay lit while someone is speaking: what can be used should
+      // never stop looking usable just because a line is on screen.
+      sceneHotspots().forEach((hotspot, i) => {
+        drawGlint(ctx, hotspot.rect.x + hotspot.rect.w / 2, hotspot.rect.y + 16, t, i * 1.37);
+      });
       drawWren(ctx, state, t);
       if (pointer && state.hover) drawHoverLabel(pointer.x, pointer.y);
     }

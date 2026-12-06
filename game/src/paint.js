@@ -103,7 +103,11 @@ export function paintCottage(ctx, state, t) {
   rect(ctx, 8, 180, 104, 380, '#2e2013');
   rect(ctx, 16, 188, 88, 364, '#3d2b18');
   rect(ctx, 28, 204, 64, 92, '#131c3a');
-  stars(ctx, t, 6, 3);
+  // Three stars only, and only in the little window — the night stays outside.
+  ctx.fillStyle = '#dfe8ff';
+  ctx.fillRect(40, 224, 2, 2);
+  ctx.fillRect(58, 248, 2, 2);
+  ctx.fillRect(46, 272, 2, 2);
   ellipse(ctx, 86, 226, 12, 12, '#e8ecf5');
   ellipse(ctx, 96, 548, 5, 5, PALETTE.brass);
 
